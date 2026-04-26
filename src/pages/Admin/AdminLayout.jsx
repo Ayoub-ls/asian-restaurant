@@ -3,11 +3,15 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { LayoutDashboard, UtensilsCrossed, CalendarDays, LogOut } from 'lucide-react';
 import { useMedia } from '../../hooks/useMedia';
 import MobileSidebar from './MobileSidebar';
+import MobileHeader from './MobileHeader';
 
 const AdminLayout = () => {
   const isMobile = useMedia("(max-width: 768px)");
   return (
     <div className="min-h-screen bg-[#0D0D0D] flex font-sans text-brand-light">
+      {
+        isMobile && <MobileHeader />
+      }
       {/* Sidebar */}
       {
         isMobile ? <MobileSidebar />

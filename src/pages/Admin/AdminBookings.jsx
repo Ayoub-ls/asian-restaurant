@@ -72,7 +72,7 @@ const AdminBookings = () => {
       {loading ? (
         <div className="animate-pulse text-brand-gold text-sm">Loading reservations...</div>
       ) : (
-        <div className="bg-[#141414] border border-brand-gray/30 rounded-xl overflow-hidden">
+        <div className="bg-[#141414] border border-brand-gray/30 rounded-xl overflow-scroll">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-[#0A0A0A] text-brand-light/50 text-xs uppercase tracking-widest border-b border-brand-gray/30">
@@ -99,15 +99,15 @@ const AdminBookings = () => {
                     {getStatusBadge(booking.status)}
                   </td>
                   <td className="p-4">
-                     <select 
-                        value={booking.status} 
-                        onChange={(e) => handleUpdateStatus(booking._id, e.target.value)}
-                        className="bg-[#0A0A0A] border border-brand-gray/50 rounded p-1.5 text-xs text-brand-light focus:outline-none focus:border-brand-gold"
-                      >
-                        <option value="pending">Pending</option>
-                        <option value="confirmed">Confirmed</option>
-                        <option value="cancelled">Cancelled</option>
-                     </select>
+                    <select
+                      value={booking.status}
+                      onChange={(e) => handleUpdateStatus(booking._id, e.target.value)}
+                      className="bg-[#0A0A0A] border border-brand-gray/50 rounded p-1.5 text-xs text-brand-light focus:outline-none focus:border-brand-gold"
+                    >
+                      <option value="pending">Pending</option>
+                      <option value="confirmed">Confirmed</option>
+                      <option value="cancelled">Cancelled</option>
+                    </select>
                   </td>
                   <td className="p-4 text-right">
                     <button onClick={() => handleDelete(booking._id)} className="text-red-500 hover:text-red-400 p-2 rounded-lg hover:bg-red-500/10 transition-colors">

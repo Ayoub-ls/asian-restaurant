@@ -5,7 +5,7 @@ const AdminMenu = () => {
   const [items, setItems] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
-  
+
   // Form state
   const [formData, setFormData] = useState({
     title: '',
@@ -23,7 +23,7 @@ const AdminMenu = () => {
         fetch('/api/menu').then(r => r.json()),
         fetch('/api/categories').then(r => r.json())
       ]);
-      
+
       if (resItems.error || resCats.error) {
         console.error("Backend Error:", resItems.error || resCats.error);
         return;
@@ -31,10 +31,10 @@ const AdminMenu = () => {
 
       if (Array.isArray(resItems)) setItems(resItems);
       if (Array.isArray(resCats)) {
-         setCategories(resCats);
-         if (resCats.length > 0 && !formData.category) {
-           setFormData(prev => ({ ...prev, category: resCats[0] }));
-         }
+        setCategories(resCats);
+        if (resCats.length > 0 && !formData.category) {
+          setFormData(prev => ({ ...prev, category: resCats[0] }));
+        }
       }
     } catch (e) {
       console.error(e);
@@ -154,7 +154,7 @@ const AdminMenu = () => {
           {loading ? (
             <div className="animate-pulse text-brand-gold text-sm">Loading inventory...</div>
           ) : (
-            <div className="bg-[#141414] border border-brand-gray/30 rounded-xl overflow-hidden">
+            <div className="bg-[#141414] border border-brand-gray/30 rounded-xl overflow-scroll">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#0A0A0A] text-brand-light/50 text-xs uppercase tracking-widest border-b border-brand-gray/30">
